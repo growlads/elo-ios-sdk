@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+## 0.10.0 — 2026-12-13
+
+- **New: a warning for each missing core signal.** When an ad request lacks
+  a core signal, such as the placement type or the chat ID, the SDK logs one
+  warning to the Xcode console (`EloLogger`, level warn) the first time, naming the parameter to pass and
+  linking its docs. Missing consent asks for a CMP or the App Tracking Transparency status.
+  An ad unit that is not the publisher's, or is paused, archived or disabled,
+  gets one warning too.
+
+- **New: the SDK reports where the ad was when it rendered.** Once per ad,
+  when an Elo-served ad renders, `EloAdView` posts one analytics event with
+  the ad view's size and position in the window (points), the window size and
+  the visible fraction, so an ad that is never seen still reports its size.
+  Nothing about the surrounding app is sent. It reaches your debug observer as
+  `EloTrackingEvent.rendered`; handle it in any exhaustive switch over `EloTrackingEvent`.
+
+
 ## 0.9.0 — 2026-12-13
 
 - **Send the chat ID and the placement type.** `Elo.loadAd`,
