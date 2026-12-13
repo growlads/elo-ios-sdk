@@ -15,7 +15,7 @@ Pick an iPhone simulator and press ▶. Tap **Load ad** to fire a request and re
 ## What it does
 
 - Calls `Elo.configure(with:)` at launch with Elo as the only demand source. If you also run another ad network, hand the slot to it on no-fill; see [Falling back to another network](../README.md#falling-back-to-another-network) in the root README.
-- Sends a small two-message `[ChatMessage]` array as the ad context via `Elo.loadAd(messages:)`.
+- Sends a small two-message `[ChatMessage]` array as the ad context via `Elo.loadAd(messages:chatId:placementType:)`, with the conversation's ID and the slot's placement type.
 - Hands the resulting `AdResult` to `EloAdView`, which hides itself on no-fill / error, renders the creative on success, and owns impression/click lifecycle behavior. Elo-direct taps still open the destination while client-side click POST delivery is temporarily disabled.
 - Surfaces the raw outcome below the ad slot so the demo stays informative even when there's no fill.
 

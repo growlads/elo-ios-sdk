@@ -17,8 +17,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "EloAds",
-            url: "https://github.com/growlads/elo-ios-sdk/releases/download/0.8.1/EloAds.xcframework.zip",
-            checksum: "3b8dc7eb1d1f6d4acd399dcf6a0f3928db4223987cc365621a0eb7108d816def"
+            url: "https://github.com/growlads/elo-ios-sdk/releases/download/0.9.0/EloAds.xcframework.zip",
+            checksum: "eb82748607a4d1b2e1ff4ad8466ce31cdc6f0e81805e1f43a6164154bee7a12d"
         ),
     ]
 )
