@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 0.9.0 — 2026-12-13
+
+- **Send the chat ID and the placement type.** `Elo.loadAd`,
+  `Elo.preloadAd`, `EloChatSession.loadAd` and the request-owning
+  `EloAdView(messages:)` take an optional `chatId:`, your ID for the
+  conversation the ad shows in, and `placementType:`, an `EloPlacementType`
+  that says where the slot sits (`.inChat`, `.inArticle`, `.inFeed`,
+  `.sidebar` or `.other`). They go on the request as `chat_id` and
+  `placement_type`. Both are optional and change nothing when left out; a
+  preloaded ad is served only to a load with the same values.
+
+
 ## 0.8.1 — 2026-11-03
 
 - **`EloAd.format` is public.** It says which layout the server chose

@@ -47,7 +47,8 @@ verbatim to Elo's ad server for contextual targeting. A message's optional
 `id` is sent trimmed of surrounding whitespace, and its optional `createdAt`
 is sent as a UTC time rounded to the millisecond; either is left out when it
 fails the checks described in the README. The SDK truncates long histories
-but does not redact anything.
+but does not redact anything. The optional `chatId` is sent trimmed of
+surrounding whitespace, and left out when blank.
 
 **You control what goes in.** Treat the `messages` parameter as data leaving
 your app to a third party:

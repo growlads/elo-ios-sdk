@@ -38,6 +38,8 @@ struct ContentView: View {
     @State private var adResult: AdResult?
     @State private var isLoading = false
 
+    private static let chatId = UUID().uuidString
+
     // Each turn gets its `id` and `createdAt` once, when it is created, and
     // keeps them on every request: Elo uses them to date the turn and to
     // match it to Search API calls that send the id as `X-Elo-Message-Id`.
@@ -100,8 +102,13 @@ struct ContentView: View {
         isLoading = true
         Task {
             // No `maxHeight`: the slot below has unbounded height, so the
-            // server may choose the card. Pass the space your slot has.
-            adResult = await Elo.loadAd(messages: Self.messages)
+            // server may choose the card. Pass the space your slot has, your
+            // conversation's ID and where the slot sits.
+            adResult = await Elo.loadAd(
+                messages: Self.messages,
+                chatId: Self.chatId,
+                placementType: .inChat
+            )
             isLoading = false
             // Publisher-side fallback goes here: on `.noFill` / `.error`,
             // hand the same slot to your backup ad network. This demo only
